@@ -673,7 +673,7 @@ EOT
         v.default_user_settings.canvas_app_settings == null || (v.default_user_settings.canvas_app_settings.workspace_settings == null || (v.default_user_settings.canvas_app_settings.workspace_settings.s3_artifact_path == null || ((can(regex("^(https|s3)://([^/])/?(.*)$", v.default_user_settings.canvas_app_settings.workspace_settings.s3_artifact_path))) && (length(v.default_user_settings.canvas_app_settings.workspace_settings.s3_artifact_path) >= 1 && length(v.default_user_settings.canvas_app_settings.workspace_settings.s3_artifact_path) <= 1024))))
       )
     ])
-    error_message = "all of: must be between 1 and 1024 characters"
+    error_message = "all of: must match ^(https|s3)://([^/])/?(.*)$; must be between 1 and 1024 characters"
   }
   validation {
     condition = alltrue([
